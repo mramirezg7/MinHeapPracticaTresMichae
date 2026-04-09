@@ -1,0 +1,18 @@
+Aplicación de los montículos (min-heaps) en el algoritmo de Dijkstra
+
+Los montículos mínimos son la base de la implementación eficiente
+de una cola de prioridad en el algoritmo de Dijkstra
+para encontrar los caminos más cortos en un grafo con pesos no negativos.
+
+En Dijkstra se necesita extraer repetidamente el nodo con
+la menor distancia acumulada conocida. Un min-heap permite:
+• Extraer el mínimo en O(log n)
+• Actualizar la distancia de un nodo (decrease-key) en O(log n)
+
+Esto reduce la complejidad del algoritmo de O(V²)
+(con array simple) a O((V + E) log V), donde V = vértices y E = aristas.
+
+En la práctica, cada vez que se relaja un arco se inserta o actualiza la distancia en el heap.
+El heap garantiza que siempre se procese primero el nodo más prometedor.
+
+Ejemplo: en redes de rutas, mapas (Google Maps), redes de computadoras, etc.
